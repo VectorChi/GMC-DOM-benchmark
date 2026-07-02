@@ -1,0 +1,39 @@
+<div class="app">
+  <h1>Angular To-Do</h1>
+  <p class="subtitle">Two-way binding (ngModel) + zone.js change detection patch the DOM via *ngFor / *ngIf.</p>
+
+  <form class="add-form" (ngSubmit)="addTask()">
+    <input type="text" placeholder="Task name" name="name" [(ngModel)]="name" />
+    <select name="priority" [(ngModel)]="priority">
+      <option *ngFor="let p of priorities" [value]="p">{{ p }}</option>
+    </select>
+    <button type="submit" class="primary">Add</button>
+  </form>
+
+  <p class="count">{{ tasks.length }} task{{ tasks.length === 1 ? '' : 's' }}</p>
+
+  <p class="empty" *ngIf="tasks.length === 0">No tasks yet.</p>
+
+  <ul class="task-list" *ngIf="tasks.length > 0">
+    <li class="task" *ngFor="let task of tasks; trackBy: trackById">
+      <ng-container *ngIf="editingId === task.id; else viewMode">
+        <input type="text" class="task-name" name="editName" [(ngModel)]="editName" />
+        <select name="editPriority" [(ngModel)]="editPriority">
+          <option *ngFor="let p of priorities" [value]="p">{{ p }}</option>
+        </select>
+        <div class="task-actions">
+          <button (click)="saveEdit(task.id)">Save</button>
+          <button (click)="cancelEdit()">Cancel</button>
+        </div>
+      </ng-container>
+      <ng-template #viewMode>
+        <span class="task-name">{{ task.name }}</span>
+        <span class="badge" [ngClass]="task.priority">{{ task.priority }}</span>
+        <div class="task-actions">
+          <button (click)="startEdit(task)">Edit</button>
+          <button (click)="deleteTask(task.id)">Delete</button>
+        </div>
+      </ng-template>
+    </li>
+  </ul>
+</div>

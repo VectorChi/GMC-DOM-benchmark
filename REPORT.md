@@ -1,0 +1,9 @@
+# Reflection Report
+
+*(Note: this reflection is written against the estimated figures in `BENCHMARKS.md`, since the benchmark harness hasn't been run yet in this environment — see that file for instructions to produce real numbers, and update this report's conclusions if they shift.)*
+
+The main challenge was measuring update cost fairly rather than framework-specific scheduling delay. React batches state updates and Angular defers change detection through zone.js, so a naive `performance.now()` wrapped around a state mutation mostly measures "time until the framework decides to run," not DOM-patch cost. Each app exposes a `benchmarkAPI` that forces a synchronous flush (`flushSync` in React, `nextTick`/`tick` in Vue/Svelte, `ApplicationRef.tick()` in Angular) before timing to a painted frame, so all four are measured on the same basis: mutation to pixels on screen. Getting the four apps to expose an identical CRUD feature set despite very different state models (hooks vs. reactive proxies vs. compiled assignments vs. zone-patched classes) was the other main effort.
+
+Each framework's DOM-update strategy shows up directly in scaling behavior. Svelte and Vue apply targeted patches to only the DOM nodes a mutation touches, so their cost grows slowly with list size. React's virtual DOM diff re-evaluates the component tree on every update, so its relative overhead grows faster as the list gets larger, even though small updates are cheap. Angular's zone.js triggers change detection across the whole tree by default, which is the most consistent bottleneck at scale — this is exactly why production Angular apps often introduce `OnPush` or signals, deliberately omitted here to reflect a default setup.
+
+Svelte is expected to win rendering and bulk-update scenarios at every size tested; Vue is a close second; React and Angular trail in that order as list size grows, with Angular's zone.js overhead being the most scenario-independent cost.

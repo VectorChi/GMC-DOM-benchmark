@@ -1,0 +1,13 @@
+{
+  "name": "todo-benchmark-runner",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "bench": "node run-benchmark.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.45.0",
+    "serve": "^14.2.3"
+  }
+}

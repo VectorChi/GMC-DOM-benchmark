@@ -1,0 +1,110 @@
+:root {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f4f5f7;
+}
+
+.app {
+  max-width: 640px;
+  margin: 40px auto;
+  padding: 24px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  font-size: 1.4rem;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  color: #666;
+  margin-top: 0;
+  font-size: 0.85rem;
+}
+
+.add-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.add-form input[type='text'] {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+select,
+button {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+}
+
+button.primary {
+  background: #42b883;
+  color: #fff;
+  border-color: #42b883;
+}
+
+ul.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+li.task {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.task-name {
+  flex: 1;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #fff;
+}
+
+.badge.High {
+  background: #dc2626;
+}
+
+.badge.Medium {
+  background: #d97706;
+}
+
+.badge.Low {
+  background: #16a34a;
+}
+
+.task-actions button {
+  font-size: 0.75rem;
+  padding: 4px 8px;
+}
+
+.empty {
+  color: #888;
+  font-style: italic;
+  padding: 12px 0;
+}
+
+.count {
+  font-size: 0.8rem;
+  color: #666;
+  margin: 8px 0;
+}
